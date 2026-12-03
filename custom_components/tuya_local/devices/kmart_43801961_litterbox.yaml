@@ -1,0 +1,280 @@
+name: Litter box
+products:
+  - id: mhvvjwifd2prjaai
+    manufacturer: Kmart
+    model: Automated Cat Litter Box
+    model_id: "43801961"
+entities:
+  - entity: sensor
+    class: weight
+    dps:
+      - id: 6
+        type: integer
+        optional: true
+        name: sensor
+        unit: g
+        class: measurement
+  # The device reports each visit; the app aggregates these into a daily count.
+  - entity: event
+    name: Visit
+    icon: "mdi:cat"
+    dps:
+      - id: 7
+        type: integer
+        optional: true
+        persist: false
+        name: event
+        mapping:
+          - dps_val: 1
+            value: visited
+          - value: null
+  - entity: sensor
+    name: Last use duration
+    class: duration
+    dps:
+      - id: 8
+        type: integer
+        optional: true
+        name: sensor
+        unit: s
+        class: measurement
+  - entity: switch
+    translation_key: sleep
+    category: config
+    dps:
+      - id: 10
+        type: boolean
+        name: switch
+  - entity: switch
+    translation_key: uv_sterilization
+    dps:
+      - id: 13
+        type: boolean
+        name: switch
+  - entity: light
+    dps:
+      - id: 16
+        type: boolean
+        name: switch
+  - entity: button
+    translation_key: factory_reset
+    category: config
+    hidden: true
+    dps:
+      - id: 23
+        type: boolean
+        name: button
+  - entity: sensor
+    translation_key: status
+    class: enum
+    dps:
+      - id: 24
+        type: string
+        name: sensor
+        mapping:
+          - dps_val: standby
+            value: standby
+          - dps_val: pause
+            value: paused
+          - dps_val: idle
+            value: idle
+          - dps_val: sleep
+            value: sleep
+      - id: 21
+        type: bitfield
+        optional: true
+        name: notification_code
+  - entity: button
+    name: Empty
+    icon: "mdi:delete-empty"
+    dps:
+      - id: 101
+        type: string
+        name: button
+        mapping:
+          - dps_val: sand_cleaning
+            value: true
+          - value: false
+  - entity: sensor
+    name: Emptying status
+    class: enum
+    category: diagnostic
+    dps:
+      - id: 101
+        type: string
+        name: sensor
+        mapping:
+          - dps_val: sand_cleaning
+            value: emptying
+          - dps_val: sand_finish
+            value: finished
+          - dps_val: idle
+            value: idle
+  - entity: switch
+    name: Auto sterilization
+    icon: "mdi:lightbulb-auto"
+    category: config
+    dps:
+      - id: 102
+        type: boolean
+        name: switch
+  - entity: select
+    name: Cleaning delay
+    icon: "mdi:timer-sand"
+    category: config
+    dps:
+      - id: 103
+        type: string
+        name: option
+        mapping:
+          - dps_val: "1"
+            value: "1 min"
+          - dps_val: "2"
+            value: "2 min"
+          - dps_val: "5"
+            value: "5 min"
+          - dps_val: "10"
+            value: "10 min"
+          - dps_val: "15"
+            value: "15 min"
+  - entity: switch
+    translation_key: sound
+    category: config
+    dps:
+      - id: 104
+        type: boolean
+        name: switch
+  - entity: sensor
+    class: temperature
+    dps:
+      - id: 105
+        type: integer
+        name: sensor
+        unit: C
+        class: measurement
+  - entity: binary_sensor
+    class: occupancy
+    icon: "mdi:cat"
+    dps:
+      - id: 106
+        type: boolean
+        name: sensor
+  # Raw schedule payload: hour, minute, repeat. Preserve the repeat byte.
+  - entity: time
+    name: Sleep start
+    category: config
+    dps:
+      - id: 107
+        type: base64
+        optional: true
+        name: hour
+        mask: "FF0000"
+        range:
+          min: 0
+          max: 23
+      - id: 107
+        type: base64
+        optional: true
+        name: minute
+        mask: "00FF00"
+        range:
+          min: 0
+          max: 59
+  - entity: time
+    name: Sleep end
+    category: config
+    dps:
+      - id: 108
+        type: base64
+        optional: true
+        name: hour
+        mask: "FF0000"
+        range:
+          min: 0
+          max: 23
+      - id: 108
+        type: base64
+        optional: true
+        name: minute
+        mask: "00FF00"
+        range:
+          min: 0
+          max: 59
+  - entity: button
+    name: Clean
+    icon: "mdi:broom"
+    dps:
+      - id: 109
+        type: string
+        name: button
+        mapping:
+          - dps_val: clean
+            value: true
+          - value: false
+  - entity: sensor
+    name: Cleaning status
+    class: enum
+    category: diagnostic
+    dps:
+      - id: 109
+        type: string
+        name: sensor
+        mapping:
+          - dps_val: clean
+            value: cleaning
+          - dps_val: finish
+            value: finished
+          - dps_val: pause
+            value: paused
+          - dps_val: idle
+            value: idle
+  - entity: binary_sensor
+    name: Lid
+    class: opening
+    dps:
+      - id: 110
+        type: boolean
+        name: sensor
+  - entity: switch
+    translation_key: do_not_disturb
+    category: config
+    dps:
+      - id: 111
+        type: boolean
+        name: switch
+  - entity: binary_sensor
+    name: Waste bin
+    class: problem
+    dps:
+      - id: 112
+        type: string
+        name: sensor
+        mapping:
+          - dps_val: idle
+            value: false
+          - value: true
+      - id: 112
+        type: string
+        name: status
+  - entity: binary_sensor
+    name: Low litter
+    class: problem
+    dps:
+      - id: 113
+        type: boolean
+        optional: true
+        name: sensor
+  - entity: binary_sensor
+    class: problem
+    category: diagnostic
+    dps:
+      - id: 114
+        type: string
+        name: sensor
+        mapping:
+          - dps_val: nothing
+            value: false
+          - value: true
+      - id: 114
+        type: string
+        name: fault_code
